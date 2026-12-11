@@ -5,16 +5,23 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>La Esquinita · Cifuentes</title>
 <meta name="robots" content="noindex">
-<meta name="description" content="Restaurante La Esquinita, cocina casera alcarreña en Cifuentes (Guadalajara). Carta, menú del día y reservas por teléfono.">
+<meta name="description" content="Restaurante La Esquinita, cocina casera alcarreña en Cifuentes (Guadalajara). Carta con precios y alérgenos, menú del día, asados por encargo y reservas por teléfono.">
 <!-- Vista previa al compartir el enlace por WhatsApp/redes -->
 <meta property="og:title" content="La Esquinita · Cifuentes">
 <meta property="og:description" content="Cocina casera alcarreña. Carta, menú del día y reservas por teléfono.">
-<meta property="og:image" content="https://juliocgc97.github.io/carta-la-esquinita/img/salon-vigas.jpg">
+<meta property="og:image" content="https://juliocgc97.github.io/carta-la-esquinita/img/local-salon.jpg">
 <meta property="og:type" content="website">
 <meta name="theme-color" content="#1c1613">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Alegreya:ital,wght@0,500;0,700;1,400;1,500&family=Alegreya+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<!-- Ficha para Google: quién somos, dónde y cómo reservar (solo datos confirmados) -->
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"Restaurant","name":"La Esquinita","servesCuisine":"Cocina casera alcarreña",
+ "telephone":"+34 949 81 13 64","acceptsReservations":"True","award":"Dos Soletes de la Guía Repsol",
+ "address":{"@type":"PostalAddress","streetAddress":"C. Puerta Salinera, 1","postalCode":"19420","addressLocality":"Cifuentes","addressRegion":"Guadalajara","addressCountry":"ES"},
+ "image":"https://juliocgc97.github.io/carta-la-esquinita/img/local-salon.jpg"}
+</script>
 <style>
   /* Paleta sacada del propio local:
      viga = vigas de madera oscura · cal = paredes encaladas · piedra = muro de piedra
@@ -26,9 +33,11 @@
     color-scheme:dark;
   }
   *{box-sizing:border-box;margin:0;padding:0}
-  html{scroll-behavior:smooth}
+  html{scroll-behavior:smooth;scroll-padding-top:56px}
   body{background:var(--viga);color:var(--cal);font:400 1.0625rem/1.6 var(--sans)}
   a{color:inherit}
+  img,video{display:block;max-width:100%}
+  button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
   :focus-visible{outline:2px solid var(--piedra);outline-offset:3px;border-radius:2px}
   svg{width:1.1em;height:1.1em;vertical-align:-.15em;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 
@@ -37,92 +46,137 @@
     padding:13px 20px;border-radius:6px;font-weight:700;transition:filter .15s}
   .btn:hover{filter:brightness(1.1)}
   .btn.piedra{background:var(--piedra);color:var(--viga)}
+  .btn.oro{background:var(--oro);color:var(--viga)}
+  .btn.borde{background:none;border:1px solid var(--linea);color:var(--cal);font-weight:500}
+  .btn.borde:hover{border-color:var(--piedra);filter:none}
 
-  /* Portada: el nombre de la casa es lo primero */
-  .hero{min-height:88vh;display:flex;align-items:flex-end;padding:32px 20px 44px;
-    background:linear-gradient(180deg,#1c161322 0%,#1c161388 50%,var(--viga) 100%),url(img/salon-vigas.jpg) 25% center/cover}
-  .hero-in{max-width:720px;margin:0 auto;width:100%}
-  .hero h1{font:700 clamp(3.4rem,14vw,6rem)/.92 var(--serif);letter-spacing:-.02em}
+  /* Portada: la chimenea encendida en bucle (en escritorio el vídeo pasa al panel lateral) */
+  .hero{position:relative;min-height:88svh;display:flex;align-items:flex-end;padding:32px 20px 44px;overflow:hidden}
+  .hero .fondo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+  .hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,#1c161322 0%,#1c161388 50%,var(--viga) 100%)}
+  .hero-in{position:relative;z-index:1;max-width:720px;margin:0 auto;width:100%}
+  .hero h1{font:700 clamp(3.2rem,15vw,6rem)/.92 var(--serif);letter-spacing:-.02em}
   .hero .lugar{font:italic 400 1.35rem/1.3 var(--serif);color:var(--piedra);margin-top:10px}
-  .hero .solete{margin-top:18px;font-size:.95rem;color:var(--cal);opacity:.9}
+  .hero .solete{margin-top:18px;font-size:.95rem;opacity:.9}
   .hero .solete svg{color:var(--piedra)}
   .hero .btn{margin-top:24px}
 
   /* Navegación */
-  nav{position:sticky;top:0;z-index:5;background:var(--viga);border-bottom:1px solid var(--linea);
+  .nav{position:sticky;top:0;z-index:5;background:var(--viga);border-bottom:1px solid var(--linea);
     display:flex;gap:4px;overflow-x:auto;padding:4px 12px;scrollbar-width:none}
-  nav a{white-space:nowrap;text-decoration:none;padding:10px 12px;font-size:.95rem;color:var(--peltre);
+  .nav a{white-space:nowrap;text-decoration:none;padding:10px 12px;font-size:.95rem;color:var(--peltre);
     border-bottom:2px solid transparent;transition:color .2s,border-color .2s}
-  nav a:hover{color:var(--cal)}
-  nav a.activo{color:var(--cal);border-bottom-color:var(--mantel)}
+  .nav a:hover{color:var(--cal)}
+  .nav a.activo{color:var(--cal);border-bottom-color:var(--mantel)}
 
   main{max-width:720px;margin:0 auto;padding:0 20px}
-  main > section{padding:48px 0 8px;scroll-margin-top:56px}
+  main section{scroll-margin-top:56px}
+  .bloque{padding-top:48px}
   h2{font:700 2rem/1.15 var(--serif);margin-bottom:8px}
   .intro{color:var(--peltre);max-width:52ch}
 
-  /* Nuestra casa */
-  .mosaico{display:grid;grid-template-columns:1fr 1fr;grid-auto-rows:140px;gap:6px;margin:20px 0 24px}
-  .mosaico img{width:100%;height:100%;object-fit:cover;border-radius:4px}
-  .mosaico img:first-child{grid-column:span 2;grid-row:span 2}
+  /* Nuestra casa: mosaico que se ve de un vistazo; cada foto abre la galería */
+  .mosaico{display:grid;grid-template-columns:1fr 1fr;grid-auto-rows:clamp(120px,30vw,170px);gap:6px;margin:20px 0 14px}
+  .mosaico button{position:relative;overflow:hidden;border-radius:4px}
+  .mosaico button:first-child{grid-column:span 2;grid-row:span 2}
+  .mosaico img{width:100%;height:100%;object-fit:cover;transition:transform .4s}
+  .mosaico button:hover img{transform:scale(1.03)}
+  .mosaico .mas{position:absolute;inset:0;display:grid;place-items:center;background:#1c1613a6;font:700 1.1rem/1.2 var(--serif)}
+  .ver-fotos{margin-bottom:28px}
   .rasgos{display:grid;grid-template-columns:1fr 1fr;gap:18px 24px}
   .rasgos dt{font:500 1.15rem/1.3 var(--serif);color:var(--piedra)}
   .rasgos dd{color:var(--peltre);font-size:.95rem}
 
   /* Menú del día: fondo oscuro con una franja roja, como el camino de mesa */
-  .menu-dia{padding:22px 24px;background:var(--viga-2);border-left:5px solid var(--mantel);border-radius:4px}
-  .menu-dia .fila{display:flex;align-items:baseline;justify-content:space-between;gap:16px;flex-wrap:wrap}
+  .menu-dia{margin-top:48px;padding:22px 24px;background:var(--viga-2);border-left:5px solid var(--mantel);border-radius:4px;
+    display:grid;grid-template-columns:1fr auto;align-items:baseline;column-gap:16px}
   .menu-dia h2{margin:0;font-size:1.6rem}
-  .menu-dia .precio{font:700 2.2rem/1 var(--serif);color:var(--piedra)}
-  .menu-dia p{margin-top:8px}
-  .menu-dia small{display:block;margin-top:2px;color:var(--peltre);font-size:.95rem}
+  .menu-dia .precio-menu{font:700 2.2rem/1 var(--serif);color:var(--piedra)}
+  .menu-dia p{grid-column:1 / -1;margin-top:8px}
+  .menu-dia .precio-menu{grid-column:auto;margin:0}
+  .menu-dia .nota{margin-top:2px;color:var(--peltre);font-size:.95rem}
 
-  /* Carta */
-  .cat{margin-top:36px}
-  .cat h3{display:flex;align-items:center;gap:14px;font:italic 500 1.5rem/1.2 var(--serif);color:var(--piedra);margin-bottom:6px}
+  /* Carta (el contenido lo escribe generar.py desde carta.json) */
+  .carta{padding-top:48px}
+  .indice{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 4px}
+  .indice a{text-decoration:none;font-size:.9rem;padding:5px 12px;border:1px solid var(--linea);border-radius:99px;color:var(--peltre);transition:border-color .2s,color .2s}
+  .indice a:hover{border-color:var(--piedra);color:var(--cal)}
+  .cat{margin-top:40px}
+  .cat h3{display:flex;align-items:center;gap:14px;font:italic 500 1.6rem/1.2 var(--serif);color:var(--piedra);margin-bottom:6px}
   .cat h3::after{content:"";flex:1;height:1px;background:var(--linea)}
+  .grupo{margin-top:18px}
+  .grupo h4{font:500 1.15rem/1.3 var(--serif);color:var(--cal);margin-bottom:2px}
   .cat ul{list-style:none}
-  .cat li{display:flex;align-items:baseline;gap:8px;padding:7px 0}
-  .cat li .plato{font-weight:500}
-  .cat li .desc{display:block;font:italic 400 .95rem/1.4 var(--serif);color:var(--peltre)}
-  .cat li .puntos{flex:1;border-bottom:1px dotted var(--peltre);opacity:.5;transform:translateY(-4px)}
-  .cat li .euros{font-weight:700;white-space:nowrap}
-  .sello{display:inline-flex;align-items:center;gap:4px;margin-left:8px;font-size:.85rem;color:var(--piedra)}
-  .nota{color:var(--piedra);margin-bottom:4px}
-  .aviso{margin-top:20px;font-size:.9rem;color:var(--peltre)}
+  .cat li{display:grid;grid-template-columns:auto 1fr auto;align-items:baseline;column-gap:8px;padding:8px 0;border-bottom:1px solid #3b302966}
+  .cat li:last-child{border-bottom:0}
+  .cat .nombre{font-weight:500}
+  .cat .puntos{border-bottom:1px dotted var(--peltre);opacity:.45;transform:translateY(-4px);min-width:12px}
+  .cat .precio{font:700 1.05rem/1 var(--serif);color:var(--piedra);white-space:nowrap;font-variant-numeric:lining-nums}
+  .cat .desc,.cat .alerg{grid-column:1 / -1}
+  .cat .desc{font:italic 400 .98rem/1.4 var(--serif);color:var(--peltre)}
+  .cat .alerg{font-size:.82rem;color:var(--peltre);opacity:.8;margin-top:2px}
+  .cat .sello{display:inline-block;margin-left:8px;padding:0 7px;border:1px solid var(--piedra);border-radius:99px;
+    font-size:.75rem;line-height:1.6;color:var(--piedra);vertical-align:.12em;white-space:nowrap}
+  @media(max-width:420px){.cat li{grid-template-columns:1fr auto}.cat .puntos{display:none}}
 
-  /* Reseña: el único bloque centrado de la página, con las estrellas en oro */
-  main > .opinion{margin-top:48px;padding:36px 24px;text-align:center;background:var(--viga-2);border:1px solid #e3b34155;border-radius:4px}
+  /* Asados por encargo: lo único con marco de piedra en toda la carta */
+  .encargo{margin-top:40px;padding:26px 24px;text-align:center;background:var(--viga-2);border:1px solid var(--piedra);border-radius:4px}
+  .encargo h3{font:700 1.7rem/1.2 var(--serif)}
+  .encargo p{color:var(--peltre);margin:6px 0 18px}
+  .aviso{margin-top:28px;font-size:.9rem;color:var(--peltre)}
+
+  /* Reseña: el único bloque centrado, con las estrellas en oro */
+  .opinion{margin-top:56px;padding:36px 24px;text-align:center;background:var(--viga-2);border:1px solid #e3b34155;border-radius:4px}
   .opinion .estrellas{display:flex;justify-content:center;gap:6px;color:var(--oro)}
   .opinion .estrellas svg{width:28px;height:28px;fill:var(--oro);stroke:none}
   .opinion h2{margin-top:12px}
-  .opinion p:not(.estrellas){max-width:42ch;margin:0 auto;color:var(--cal);opacity:.85}
+  .opinion p:not(.estrellas){max-width:42ch;margin:0 auto;opacity:.85}
   .opinion .btn{margin-top:20px}
-  .btn.oro{background:var(--oro);color:var(--viga)}
 
   /* Cómo llegar */
   .datos{display:grid;grid-template-columns:auto 1fr;gap:6px 20px;margin:16px 0 22px}
   .datos dt{color:var(--peltre)}
   .datos em{color:var(--peltre)}
 
-  /* Botón de reserva siempre a mano */
   .reservar{position:fixed;left:12px;right:12px;bottom:12px;max-width:696px;margin:0 auto;padding:15px;z-index:10;box-shadow:0 8px 24px #000a}
   footer{text-align:center;color:var(--peltre);font-size:.85rem;padding:40px 16px 100px}
 
-  /* Escritorio: foto fija al lado que cambia con cada sección */
-  .lado{display:none}
+  /* Galería a pantalla completa: se desliza con el dedo, se cierra con ✕ o Esc */
+  .galeria{width:100vw;height:100dvh;max-width:none;max-height:none;margin:0;border:0;background:#0d0a08f2;color:var(--cal)}
+  .galeria::backdrop{background:#0d0a08}
+  .galeria .pista{display:flex;height:100%;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior:contain}
+  .galeria figure{flex:0 0 100%;scroll-snap-align:center;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:56px 12px 24px;gap:12px}
+  .galeria figure img{max-height:calc(100dvh - 130px);width:auto;max-width:100%;object-fit:contain;border-radius:3px}
+  .galeria figcaption{font:italic 400 1rem/1.3 var(--serif);color:var(--peltre);text-align:center}
+  .galeria .barra{position:absolute;top:0;left:0;right:0;display:flex;justify-content:space-between;align-items:center;padding:10px 12px;z-index:2}
+  .galeria .contador{font-size:.95rem;color:var(--peltre);padding-left:8px}
+  .galeria .cerrar,.galeria .flecha{width:44px;height:44px;display:grid;place-items:center;border-radius:99px;background:#1c1613cc}
+  .galeria .cerrar:hover,.galeria .flecha:hover{background:var(--linea)}
+  .galeria .flecha{position:absolute;top:50%;transform:translateY(-50%);z-index:2;display:none}
+  .galeria .ant{left:16px}.galeria .sig{right:16px}
+
+  /* Escritorio: panel izquierdo = la chimenea en la portada y, después, pase de fotos automático.
+     Las fotos solo viven aquí: a la derecha no se repiten (sin mosaico). */
+  .lado,.panel-fotos{display:none}
   @media(min-width:1000px){
-    .lado{display:block;position:fixed;inset:0 auto 0 0;width:42vw}
-    .lado img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:25% center;opacity:0;transition:opacity .8s}
-    .lado img.on{opacity:1}
-    .lado::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,transparent 70%,var(--viga))}
+    .lado{display:block;position:fixed;inset:0 auto 0 0;width:42vw;overflow:hidden}
+    .lado img,.lado video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity 1.4s ease}
+    .lado .on{opacity:1}
+    /* acercamiento lento mientras la foto está a la vista: da vida sin distraer */
+    .lado img.on{animation:acercar 7s ease-out both}
+    @keyframes acercar{from{transform:scale(1)}to{transform:scale(1.05)}}
+    .lado::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,transparent 70%,var(--viga)),linear-gradient(0deg,#1c161399,transparent 25%);pointer-events:none}
+    .panel-fotos{display:flex;align-items:center;gap:14px;position:fixed;left:24px;bottom:24px;z-index:6}
+    .panel-fotos .pie{font:italic 400 1rem/1.3 var(--serif);color:var(--cal);text-shadow:0 1px 6px #000}
+    .mosaico,.ver-fotos{display:none}
     .derecha{margin-left:42vw}
-    .hero{min-height:72vh;background:none}
+    .hero{min-height:72vh}
+    .hero .fondo,.hero::after{display:none}
     .hero h1{font-size:6.5rem}
     .reservar{left:calc(42vw + 24px);right:24px}
-    .mosaico{display:none}
+    .galeria .flecha{display:grid}
   }
-  @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+  @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}}
 </style>
 </head>
 <body>
@@ -132,41 +186,62 @@
   <symbol id="i-tel" viewBox="0 0 24 24"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></symbol>
   <symbol id="i-estrella" viewBox="0 0 24 24"><path d="M12 2.5l2.9 6 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.2 1.3-6.6-4.9-4.6 6.6-.8z"/></symbol>
   <symbol id="i-mapa" viewBox="0 0 24 24"><path d="M12 22s7-6.1 7-12a7 7 0 0 0-14 0c0 5.9 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></symbol>
+  <symbol id="i-izq" viewBox="0 0 24 24"><path d="m15 18-6-6 6-6"/></symbol>
+  <symbol id="i-der" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></symbol>
 </svg>
 
-<aside class="lado" aria-hidden="true"><img src="img/salon-vigas.jpg" alt="" data-n="salon-vigas" class="on"><img src="img/salon.jpg" alt="" data-n="salon"><img src="img/mesa-larga.jpg" alt="" data-n="mesa-larga"><img src="img/rincon.jpg" alt="" data-n="rincon"><img src="img/chimenea.jpg" alt="" data-n="chimenea"><img src="img/ciervos.jpg" alt="" data-n="ciervos"><img src="img/lampara.jpg" alt="" data-n="lampara"></aside>
+<!-- Escritorio: panel izquierdo. Chimenea mientras se ve la portada; después las fotos pasan solas
+     (mismo orden que la galería, para que "Ver las 10 fotos" abra la que se está viendo) -->
+<aside class="lado" aria-hidden="true">
+  <img src="img/local-salon.jpg" alt="" data-pie="El comedor de piedra" loading="lazy">
+  <img src="img/local-arcos.jpg" alt="" data-pie="El comedor de los arcos" loading="lazy">
+  <img src="img/local-chimenea.jpg" alt="" data-pie="La chimenea" loading="lazy">
+  <img src="img/navidad-entrada.jpg" alt="" data-pie="La entrada, en Navidad" loading="lazy">
+  <img src="img/local-ciervos.jpg" alt="" data-pie="El comedor de los ciervos" loading="lazy">
+  <img src="img/local-ventana.jpg" alt="" data-pie="Junto a la ventana" loading="lazy">
+  <img src="img/local-alacena.jpg" alt="" data-pie="La alacena" loading="lazy">
+  <img src="img/local-barra.jpg" alt="" data-pie="La barra" loading="lazy">
+  <img src="img/navidad-barra.jpg" alt="" data-pie="La barra, en Navidad" loading="lazy">
+  <img src="img/navidad-rincon.jpg" alt="" data-pie="Rincón navideño" loading="lazy">
+</aside>
+<div class="panel-fotos"><button class="btn borde" id="abrir-panel">Ver las 10 fotos</button><span class="pie" aria-live="off"></span></div>
+
 <div class="derecha">
 
-<header class="hero" data-foto="salon-vigas">
+<header class="hero" id="inicio">
+  <video class="fondo on" id="fuego" data-n="video" autoplay muted loop playsinline poster="img/chimenea-poster.jpg" aria-hidden="true">
+    <source src="img/chimenea-video.mp4" type="video/mp4">
+  </video>
   <div class="hero-in">
     <h1>La Esquinita</h1>
     <p class="lugar">Cocina casera alcarreña en Cifuentes</p>
-    <p class="solete"><svg><use href="#i-sol"/></svg> Recomendado con un Solete de la Guía Repsol</p>
+    <p class="solete"><svg><use href="#i-sol"/></svg> <svg><use href="#i-sol"/></svg> Dos Soletes de la Guía Repsol</p>
     <a class="btn piedra" href="#carta">Ver la carta</a>
   </div>
 </header>
 
-<nav aria-label="Secciones">
+<nav class="nav" aria-label="Secciones">
   <a href="#casa">La casa</a>
   <a href="#menu">Menú del día</a>
   <a href="#carta">Carta</a>
-  <a href="#postres">Postres</a>
+  <a href="#encargo">Asados</a>
+  <a href="#vinos">Vinos</a>
   <a href="#info">Cómo llegar</a>
 </nav>
 
 <main>
-  <!-- PRECIOS PENDIENTES: añadir tras la foto de la carta (sábado) -->
-
-  <section id="casa" data-foto="salon">
+  <section id="casa" class="bloque">
     <h2>Nuestra casa</h2>
-    <p class="intro">Muros de piedra, vigas de madera y cocina de siempre. Un mesón familiar para comer sin prisa.</p>
+    <p class="intro">Muros de piedra, vigas de madera y la chimenea encendida en invierno. Un mesón familiar para comer sin prisa.</p>
     <div class="mosaico">
-      <img src="img/salon.jpg" alt="Salón con vigas de madera y mesas preparadas" loading="lazy">
-      <img src="img/rincon.jpg" alt="Rincón con muro de piedra" loading="lazy">
-      <img src="img/chimenea.jpg" alt="Comedor con chimenea y alacena de madera" loading="lazy">
-      <img src="img/ciervos.jpg" alt="Comedor con cuadros de ciervos" loading="lazy">
-      <img src="img/lampara.jpg" alt="Lámpara de forja y paso entre salones" loading="lazy">
+      <button data-i="0" aria-label="Ampliar foto: comedor de piedra"><img src="img/local-salon.jpg" alt="Comedor con vigas de madera y muro de piedra"></button>
+      <button data-i="2" aria-label="Ampliar foto: chimenea"><img src="img/local-chimenea.jpg" alt="Chimenea encendida junto a las mesas" loading="lazy"></button>
+      <button data-i="1" aria-label="Ampliar foto: comedor de los arcos"><img src="img/local-arcos.jpg" alt="Comedor con arcos de ladrillo y botellero" loading="lazy"></button>
+      <button data-i="3" aria-label="Ampliar foto: entrada"><img src="img/navidad-entrada.jpg" alt="Entrada del restaurante decorada por Navidad" loading="lazy"></button>
+      <button data-i="4" aria-label="Ver todas las fotos"><img src="img/local-ciervos.jpg" alt="" loading="lazy"><span class="mas">+6 fotos</span></button>
     </div>
+    <button class="btn borde ver-fotos" data-i="0">Ver las 10 fotos</button>
     <dl class="rasgos">
       <div><dt>Cocina casera</dt><dd>Recetas alcarreñas de toda la vida</dd></div>
       <div><dt>Comidas en grupo</dt><dd>Mesas largas para familias y celebraciones</dd></div>
@@ -175,78 +250,21 @@
     </dl>
   </section>
 
-  <section id="menu" data-foto="mesa-larga">
-    <div class="menu-dia">
-      <div class="fila"><h2>Menú del día</h2><span class="precio">15 €</span></div>
-      <p>Primero, segundo, postre, pan y bebida.</p>
-      <small>Los platos cambian cada día: pregúntanos al llamar.</small>
-    </div>
-  </section>
-
-  <section id="carta">
-    <h2>La carta</h2>
-    <p class="intro">Precios en actualización. Consulta al personal.</p>
-
-    <div class="cat" id="raciones" data-foto="mesa-larga"><h3>Raciones</h3>
-      <ul>
-        <li><span class="plato">Migas</span></li>
-        <li><span class="plato">Croquetas caseras<span class="desc">9 unidades: rabo de toro, jamón o cochinillo con manzana</span></span></li>
-        <li><span class="plato">Nido de morcilla<span class="sello"><svg><use href="#i-sol"/></svg>Solete Repsol</span></span></li>
-        <li><span class="plato">Torreznos de Soria</span></li>
-        <li><span class="plato">Huevos con jamón</span></li>
-        <li><span class="plato">Huevos con picadillo</span></li>
-        <li><span class="plato">Huevos con gulash</span></li>
-        <li><span class="plato">Calamares</span></li>
-        <li><span class="plato">Cazón</span></li>
-      </ul>
-    </div>
-
-    <div class="cat" id="ensaladas" data-foto="salon"><h3>Ensaladas</h3>
-      <ul>
-        <li><span class="plato">Ensalada de trufa</span></li>
-        <li><span class="plato">Ensalada de asadillo</span></li>
-        <li><span class="plato">Ensalada mixta</span></li>
-        <li><span class="plato">Ensalada arcoíris</span></li>
-      </ul>
-    </div>
-
-    <div class="cat" id="carnes" data-foto="chimenea"><h3>Carnes</h3>
-      <ul>
-        <li><span class="plato">Chuletitas de lechal</span></li>
-        <li><span class="plato">Entrecot de ternera</span></li>
-        <li><span class="plato">Hamburguesa de novillo</span></li>
-        <li><span class="plato">Lagarto ibérico</span></li>
-        <li><span class="plato">Cachopo<span class="desc">Con queso Cabrales</span></span></li>
-      </ul>
-    </div>
-
-    <div class="cat" id="pescados" data-foto="ciervos"><h3>Pescados</h3>
-      <ul>
-        <li><span class="plato">Bacalao a la riojana</span></li>
-        <li><span class="plato">Sepia a la plancha</span></li>
-        <li><span class="plato">Pata de pulpo a la gallega</span></li>
-        <li><span class="plato">Gambas a la gabardina</span></li>
-        <li><span class="plato">Gambas de Huelva</span></li>
-        <li><span class="plato">Fritura de pescado</span></li>
-      </ul>
-    </div>
-
-    <!-- Con precio: <li><span class="plato">Nombre</span><span class="puntos"></span><span class="euros">6 €</span></li> -->
-    <div class="cat" id="postres" data-foto="lampara"><h3>Postres caseros</h3>
-      <p class="nota">Todos a 6 €</p>
-      <ul>
-        <li><span class="plato">Tarta de queso</span><span class="puntos"></span><span class="euros">6 €</span></li>
-        <li><span class="plato">Tarta de manzana con dátiles</span><span class="puntos"></span><span class="euros">6 €</span></li>
-        <li><span class="plato">Tarta de chocolate</span><span class="puntos"></span><span class="euros">6 €</span></li>
-        <li><span class="plato">Tarta de zanahoria</span><span class="puntos"></span><span class="euros">6 €</span></li>
-        <li><span class="plato">Flan de queso<span class="desc">Con crema de orujo</span></span><span class="puntos"></span><span class="euros">6 €</span></li>
-        <li><span class="plato">Flan de huevo</span><span class="puntos"></span><span class="euros">6 €</span></li>
-        <li><span class="plato">Brownie<span class="desc">Con helado</span></span><span class="puntos"></span><span class="euros">6 €</span></li>
-        <li><span class="plato">Panacota de miel de lavanda</span><span class="puntos"></span><span class="euros">6 €</span></li>
-      </ul>
-    </div>
-    <p class="aviso">Si tienes alguna alergia o intolerancia, dínoslo antes de pedir.</p>
-  </section>
+<!-- CARTA:INICIO -->
+<section class="menu-dia" id="menu"><h2>Menú del día</h2><p class="precio-menu">15 €</p><p>Primero, segundo, postre, pan y bebida.</p><p class="nota">Los platos cambian cada día: pregúntanos al llamar.</p></section>
+<section class="carta" id="carta"><h2>La carta</h2>
+<nav class="indice" aria-label="Secciones de la carta"><a href="#raciones">Raciones</a><a href="#ensaladas">Ensaladas</a><a href="#verduras">Verduras</a><a href="#pescados">Pescados</a><a href="#carnes">Carnes</a><a href="#postres">Postres caseros</a><a href="#bebidas">Bebidas</a><a href="#vinos">Vinos</a></nav>
+<section class="cat" id="raciones"><h3>Raciones</h3><ul><li><span class="nombre">Torreznos del Alma</span><span class="puntos" aria-hidden="true"></span><span class="precio">12 €</span></li><li><span class="nombre">Migas alcarreñas</span><span class="puntos" aria-hidden="true"></span><span class="precio">12 €</span><span class="alerg">Contiene gluten, huevo</span></li><li><span class="nombre">Surtido de croquetas</span><span class="puntos" aria-hidden="true"></span><span class="precio">14 €</span><span class="desc">9 unidades: cochinillo con manzana, rabo de toro y jamón</span><span class="alerg">Contiene gluten, leche</span></li><li><span class="nombre">Cazuela de morteruelo</span><span class="puntos" aria-hidden="true"></span><span class="precio">12 €</span><span class="alerg">Contiene gluten</span></li><li><span class="nombre">Queso de cabra gratinado</span><span class="puntos" aria-hidden="true"></span><span class="precio">14 €</span><span class="desc">Con surtido de mermeladas</span><span class="alerg">Contiene leche</span></li><li><span class="nombre">Nido de morcilla con miel de la Alcarria</span><span class="puntos" aria-hidden="true"></span><span class="precio">14 €</span><span class="alerg">Contiene gluten, frutos secos; trazas de huevo</span></li><li><span class="nombre">Huevos estrellados con jamón ibérico</span><span class="puntos" aria-hidden="true"></span><span class="precio">16 €</span></li><li><span class="nombre">Huevos estrellados con gulas salteadas</span><span class="puntos" aria-hidden="true"></span><span class="precio">14 €</span></li><li><span class="nombre">Huevos estrellados con picadillo</span><span class="puntos" aria-hidden="true"></span><span class="precio">14 €</span><span class="alerg">Contiene huevo</span></li><li><span class="nombre">Ración de jamón ibérico</span><span class="puntos" aria-hidden="true"></span><span class="precio">20 €</span></li><li><span class="nombre">Mollejas a la plancha</span><span class="puntos" aria-hidden="true"></span><span class="precio">20 €</span></li><li><span class="nombre">Cazón adobado</span><span class="puntos" aria-hidden="true"></span><span class="precio">14 €</span><span class="alerg">Contiene gluten, huevo, sulfitos</span></li><li><span class="nombre">Oreja a la plancha</span><span class="puntos" aria-hidden="true"></span><span class="precio">13 €</span></li></ul></section>
+<section class="cat" id="ensaladas"><h3>Ensaladas</h3><ul><li><span class="nombre">Ensalada mixta</span><span class="puntos" aria-hidden="true"></span><span class="precio">14 €</span><span class="alerg">Contiene pescado</span></li><li><span class="nombre">Ensalada de trufa</span><span class="puntos" aria-hidden="true"></span><span class="precio">16 €</span><span class="desc">Tomate, queso curado, cebolla morada, nueces y aderezo de trufa</span><span class="alerg">Contiene frutos secos, sulfitos</span></li><li><span class="nombre">Ensalada arcoíris</span><span class="puntos" aria-hidden="true"></span><span class="precio">14 €</span><span class="desc">Tomate, aguacate, huevo, tiras de salmón, queso fresco, frutos secos y vinagre de Módena</span><span class="alerg">Contiene frutos secos, pescado, sulfitos</span></li><li><span class="nombre">Ensalada de asadillo</span><span class="puntos" aria-hidden="true"></span><span class="precio">14 €</span><span class="desc">Tiras de pimiento asado, ventresca y picadillo de huevo</span><span class="alerg">Contiene huevo, pescado</span></li></ul></section>
+<section class="cat" id="verduras"><h3>Verduras</h3><ul><li><span class="nombre">Espárragos verdes con virutas de ibérico</span><span class="puntos" aria-hidden="true"></span><span class="precio">14 €</span></li><li><span class="nombre">Flor de alcachofa confitada</span><span class="puntos" aria-hidden="true"></span><span class="precio">14 €</span></li><li><span class="nombre">Alcachofas baby salteadas con jamón y ajo</span><span class="puntos" aria-hidden="true"></span><span class="precio">12 €</span></li><li><span class="nombre">Puchero</span><span class="puntos" aria-hidden="true"></span><span class="precio">12 €</span><span class="desc">Pregunte al camarero</span></li></ul></section>
+<section class="cat" id="pescados"><h3>Pescados</h3><ul><li><span class="nombre">Lomitos de atún con camita de crema de puerro</span><span class="puntos" aria-hidden="true"></span><span class="precio">16 €</span><span class="alerg">Contiene leche</span></li><li><span class="nombre">Bacalao a la riojana al horno</span><span class="puntos" aria-hidden="true"></span><span class="precio">16 €</span></li><li><span class="nombre">Fritura de pescado</span><span class="puntos" aria-hidden="true"></span><span class="precio">20 €</span><span class="alerg">Contiene gluten</span></li><li><span class="nombre">Sepia a la plancha</span><span class="puntos" aria-hidden="true"></span><span class="precio">16 €</span></li></ul></section>
+<section class="cat" id="carnes"><h3>Carnes</h3><ul><li><span class="nombre">Entrecot de ternera</span><span class="puntos" aria-hidden="true"></span><span class="precio">22 €</span></li><li><span class="nombre">Chuletitas de lechal</span><span class="puntos" aria-hidden="true"></span><span class="precio">22 €</span></li><li><span class="nombre">Lagarto ibérico</span><span class="puntos" aria-hidden="true"></span><span class="precio">16 €</span></li><li><span class="nombre">Codornices escabechadas</span><span class="puntos" aria-hidden="true"></span><span class="precio">16 €</span><span class="alerg">Contiene sulfitos</span></li><li><span class="nombre">Hamburguesa de novilla</span><span class="puntos" aria-hidden="true"></span><span class="precio">14 €</span><span class="desc">Con cebolla caramelizada, huevo frito, queso cheddar y bacon</span><span class="alerg">Contiene huevo; trazas de leche, soja</span></li><li><span class="nombre">Cachopo de ternera al cabrales</span><span class="puntos" aria-hidden="true"></span><span class="precio">30 €</span><span class="desc">Con jamón y tiras de asadillo de pimientos</span><span class="alerg">Contiene huevo, leche, gluten</span></li><li><span class="nombre">Carrilladas al Oporto</span><span class="puntos" aria-hidden="true"></span><span class="precio">16 €</span><span class="alerg">Contiene sulfitos</span></li></ul></section>
+<aside class="encargo" id="encargo"><h3>Asados por encargo</h3><p>Llámenos con antelación y se lo preparamos.</p><a class="btn" href="tel:+34949811364">Llamar para encargar</a></aside>
+<section class="cat" id="postres"><h3>Postres caseros</h3><ul><li><span class="nombre">Flan de la casa</span><span class="puntos" aria-hidden="true"></span><span class="precio">6 €</span><span class="alerg">Contiene huevo</span></li><li><span class="nombre">Torrija con helado de turrón</span><span class="puntos" aria-hidden="true"></span><span class="precio">6 €</span><span class="alerg">Contiene gluten, leche</span></li><li><span class="nombre">Tarta de queso horneada</span><span class="puntos" aria-hidden="true"></span><span class="precio">6 €</span><span class="alerg">Contiene huevo, leche</span></li><li><span class="nombre">Tarta de chocolate</span><span class="puntos" aria-hidden="true"></span><span class="precio">6 €</span><span class="alerg">Contiene leche, huevo, gluten</span></li><li><span class="nombre">Tarta de manzana y dátiles</span><span class="puntos" aria-hidden="true"></span><span class="precio">6 €</span><span class="alerg">Contiene gluten, huevo, frutos secos</span></li><li><span class="nombre">Tarta de zanahoria</span><span class="puntos" aria-hidden="true"></span><span class="precio">6 €</span><span class="alerg">Contiene gluten, huevo, frutos secos</span></li><li><span class="nombre">Brownie con nueces y helado</span><span class="puntos" aria-hidden="true"></span><span class="precio">6 €</span><span class="alerg">Contiene huevo, frutos secos</span></li><li><span class="nombre">Pannacotta con miel de lavanda</span><span class="puntos" aria-hidden="true"></span><span class="precio">6 €</span><span class="alerg">Contiene leche</span></li><li><span class="nombre">Flan de queso con crema de orujo</span><span class="puntos" aria-hidden="true"></span><span class="precio">6 €</span><span class="alerg">Contiene huevo</span></li></ul></section>
+<section class="cat" id="bebidas"><h3>Bebidas</h3><ul><li><span class="nombre">Jarra de sangría</span><span class="puntos" aria-hidden="true"></span><span class="precio">13 €</span><span class="desc">1 litro</span></li><li><span class="nombre">Jarra de cerveza</span><span class="puntos" aria-hidden="true"></span><span class="precio">12 €</span><span class="desc">1 litro</span></li><li><span class="nombre">Copa de vino</span><span class="puntos" aria-hidden="true"></span><span class="precio">3 €</span></li><li><span class="nombre">Copa de cerveza</span><span class="puntos" aria-hidden="true"></span><span class="precio">2,80 €</span></li><li><span class="nombre">Doble de cerveza</span><span class="puntos" aria-hidden="true"></span><span class="precio">3 €</span></li><li><span class="nombre">Tercio Mahou</span><span class="puntos" aria-hidden="true"></span><span class="precio">2,80 €</span></li><li><span class="nombre">Tercio Alhambra 1925</span><span class="puntos" aria-hidden="true"></span><span class="precio">3 €</span></li><li><span class="nombre">Refrescos y zumos</span><span class="puntos" aria-hidden="true"></span><span class="precio">2,50 €</span></li><li><span class="nombre">Cafés e infusiones</span><span class="puntos" aria-hidden="true"></span><span class="precio">1,70 €</span></li><li><span class="nombre">Infusiones especiales</span><span class="puntos" aria-hidden="true"></span><span class="precio">2,50 €</span></li><li><span class="nombre">Café bombón</span><span class="puntos" aria-hidden="true"></span><span class="precio">2,50 €</span></li><li><span class="nombre">Café irlandés</span><span class="puntos" aria-hidden="true"></span><span class="precio">5 €</span></li></ul></section>
+<section class="cat" id="vinos"><h3>Vinos</h3><div class="grupo"><h4>Ribera del Duero</h4><ul><li><span class="nombre">Arzuaga</span><span class="puntos" aria-hidden="true"></span><span class="precio">30 €</span><span class="desc">Crianza</span></li><li><span class="nombre">Pesquera</span><span class="puntos" aria-hidden="true"></span><span class="precio">28 €</span><span class="desc">Crianza</span></li><li><span class="nombre">Finca Resalso</span><span class="puntos" aria-hidden="true"></span><span class="precio">19 €</span><span class="desc">Emilio Moro · Tempranillo</span></li><li><span class="nombre">La Planta</span><span class="puntos" aria-hidden="true"></span><span class="precio">16 €</span><span class="desc">Bodegas Arzuaga</span></li></ul></div><div class="grupo"><h4>Rioja</h4><ul><li><span class="nombre">Muga</span><span class="puntos" aria-hidden="true"></span><span class="precio">28 €</span><span class="desc">Crianza</span></li><li><span class="nombre">Ramón Bilbao</span><span class="puntos" aria-hidden="true"></span><span class="precio">16 €</span><span class="desc">Crianza</span></li><li><span class="nombre">Muriel</span><span class="puntos" aria-hidden="true"></span><span class="precio">14 €</span><span class="desc">Crianza</span></li></ul></div><div class="grupo"><h4>De la tierra</h4><ul><li><span class="nombre">Finca Río Negro 5º Año</span><span class="puntos" aria-hidden="true"></span><span class="precio">30 €</span></li><li><span class="nombre">Finca Río Negro Cerro del Lobo</span><span class="puntos" aria-hidden="true"></span><span class="precio">28 €</span></li><li><span class="nombre">Finca Río Negro</span><span class="puntos" aria-hidden="true"></span><span class="precio">16 €</span></li><li><span class="nombre">Finca Río Negro 992</span><span class="puntos" aria-hidden="true"></span><span class="precio">14 €</span></li></ul></div><div class="grupo"><h4>Blancos</h4><ul><li><span class="nombre">Terras Gauda</span><span class="puntos" aria-hidden="true"></span><span class="precio">20 €</span><span class="desc">Rías Baixas</span></li><li><span class="nombre">Martín Códax</span><span class="puntos" aria-hidden="true"></span><span class="precio">18 €</span><span class="desc">Albariño</span></li><li><span class="nombre">Monasterio de Palazuelos</span><span class="puntos" aria-hidden="true"></span><span class="precio">14 €</span><span class="desc">Rueda</span></li><li><span class="nombre">Dulce María</span><span class="puntos" aria-hidden="true"></span><span class="precio">14 €</span></li></ul></div></section>
+<p class="aviso">Si tienes alguna alergia o intolerancia, dínoslo antes de pedir: te contamos qué lleva cada plato.</p></section>
+<!-- CARTA:FIN -->
 
   <!-- Reseñas: cambiar el enlace por https://search.google.com/local/writereview?placeid=PLACE_ID
        (abre directamente la ventana de escribir reseña). Sacar el PLACE_ID de la ficha de Google. -->
@@ -257,8 +275,9 @@
     <a class="btn oro" href="https://www.google.com/maps/search/?api=1&query=Restaurante+La+Esquinita+Cifuentes" target="_blank" rel="noopener">Escribir mi reseña en Google</a>
   </section>
 
-  <section id="info" data-foto="salon">
+  <section id="info" class="bloque">
     <h2>Cómo llegar</h2>
+    <p class="intro">En el centro de Cifuentes, con el castillo a la vista desde la puerta.</p>
     <dl class="datos">
       <dt>Dirección</dt><dd>C. Puerta Salinera, 1, 19420 Cifuentes (Guadalajara)</dd>
       <dt>Horario</dt><dd><em>Pendiente de confirmar</em></dd>
@@ -271,23 +290,87 @@
 
 <footer>Restaurante La Esquinita, Cifuentes</footer>
 </div>
-<script>
-  // En escritorio, la foto lateral cambia según la sección que estás leyendo
-  const fotos=document.querySelectorAll('.lado img');
-  const obs=new IntersectionObserver(es=>es.forEach(e=>{
-    if(e.isIntersecting) fotos.forEach(f=>f.classList.toggle('on',f.dataset.n===e.target.dataset.foto));
-  }),{rootMargin:'-45% 0px -45% 0px'});
-  document.querySelectorAll('[data-foto]').forEach(el=>obs.observe(el));
 
-  // Menú: marca la sección que estás viendo
-  const enlaces=[...document.querySelectorAll('nav a')];
-  const secciones=enlaces.map(a=>document.querySelector(a.getAttribute('href')));
-  function marcar(){
-    let i=-1;
-    secciones.forEach((s,n)=>{ if(s && s.getBoundingClientRect().top < innerHeight*0.4) i=n; });
-    enlaces.forEach((a,n)=>a.classList.toggle('activo',n===i));
+<!-- Galería: orden de las fotos (el data-i del mosaico apunta a esta lista) -->
+<dialog class="galeria" id="galeria" aria-label="Fotos del restaurante">
+  <div class="barra"><span class="contador" aria-live="polite"></span><button class="cerrar" aria-label="Cerrar galería"><svg><use href="#i-x"/></svg></button></div>
+  <button class="flecha ant" aria-label="Foto anterior"><svg><use href="#i-izq"/></svg></button>
+  <button class="flecha sig" aria-label="Foto siguiente"><svg><use href="#i-der"/></svg></button>
+  <div class="pista">
+    <figure><img src="img/local-salon.jpg" alt="Comedor con vigas de madera y muro de piedra" loading="lazy"><figcaption>El comedor de piedra</figcaption></figure>
+    <figure><img src="img/local-arcos.jpg" alt="Comedor con arcos de ladrillo y botellero" loading="lazy"><figcaption>El comedor de los arcos</figcaption></figure>
+    <figure><img src="img/local-chimenea.jpg" alt="Chimenea encendida junto a las mesas" loading="lazy"><figcaption>La chimenea</figcaption></figure>
+    <figure><img src="img/navidad-entrada.jpg" alt="Entrada del restaurante decorada por Navidad" loading="lazy"><figcaption>La entrada, en Navidad</figcaption></figure>
+    <figure><img src="img/local-ciervos.jpg" alt="Comedor con cuadros de ciervos" loading="lazy"><figcaption>El comedor de los ciervos</figcaption></figure>
+    <figure><img src="img/local-ventana.jpg" alt="Mesas junto a la ventana bajo una lámpara de forja" loading="lazy"><figcaption>Junto a la ventana</figcaption></figure>
+    <figure><img src="img/local-alacena.jpg" alt="Comedor con alacena de madera" loading="lazy"><figcaption>La alacena</figcaption></figure>
+    <figure><img src="img/local-barra.jpg" alt="Barra del bar" loading="lazy"><figcaption>La barra</figcaption></figure>
+    <figure><img src="img/navidad-barra.jpg" alt="Barra con aperos antiguos y adornos navideños" loading="lazy"><figcaption>La barra, en Navidad</figcaption></figure>
+    <figure><img src="img/navidad-rincon.jpg" alt="Rincón de piedra con adornos navideños" loading="lazy"><figcaption>Rincón navideño</figcaption></figure>
+  </div>
+</dialog>
+
+<script>
+  const escritorio = matchMedia('(min-width:1000px)').matches;
+  const pocoMovimiento = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  // Vídeo de la chimenea: en escritorio va al panel lateral; con "reducir movimiento" se queda en foto fija
+  const fuego = document.getElementById('fuego');
+  if (pocoMovimiento) { fuego.removeAttribute('autoplay'); fuego.pause(); }
+  if (escritorio) document.querySelector('.lado').prepend(fuego);
+
+  // Escritorio: pase de fotos automático (6 s cada una), deslices o no.
+  // Mientras se ve la portada manda el vídeo; se pausa al pasar el ratón por el botón o con "reducir movimiento".
+  let fotoActual = 0;
+  if (escritorio) {
+    const panel = [...document.querySelectorAll('.lado img')];
+    const pie = document.querySelector('.panel-fotos .pie');
+    let enPortada = true, quieto = false;
+    const mostrar = i => {
+      fotoActual = (i + panel.length) % panel.length;
+      fuego.classList.toggle('on', enPortada);
+      panel.forEach((f, n) => f.classList.toggle('on', !enPortada && n === fotoActual));
+      pie.textContent = enPortada ? '' : panel[fotoActual].dataset.pie;
+    };
+    new IntersectionObserver(([e]) => { enPortada = e.isIntersecting; mostrar(fotoActual); }, { threshold: .35 })
+      .observe(document.getElementById('inicio'));
+    if (!pocoMovimiento) setInterval(() => { if (!enPortada && !quieto && !document.hidden) mostrar(fotoActual + 1); }, 6000);
+    const boton = document.getElementById('abrir-panel');
+    boton.addEventListener('mouseenter', () => quieto = true);
+    boton.addEventListener('mouseleave', () => quieto = false);
+    boton.addEventListener('click', () => abrirGaleria(enPortada ? 0 : fotoActual, boton));
   }
-  addEventListener('scroll',marcar,{passive:true}); marcar();
+
+  // Galería: abrir en la foto tocada, contador, flechas y devolver el foco al cerrar
+  const galeria = document.getElementById('galeria');
+  const pista = galeria.querySelector('.pista');
+  const total = pista.children.length;
+  const contador = galeria.querySelector('.contador');
+  let origen = null;
+  const actual = () => Math.round(pista.scrollLeft / pista.clientWidth);
+  const ir = i => pista.scrollTo({ left: Math.max(0, Math.min(total - 1, i)) * pista.clientWidth, behavior: pocoMovimiento ? 'auto' : 'smooth' });
+  const contar = () => contador.textContent = `${actual() + 1} / ${total}`;
+  function abrirGaleria(i, desde) {
+    origen = desde; galeria.showModal();
+    pista.scrollLeft = i * pista.clientWidth; contar();
+  }
+  document.querySelectorAll('[data-i]').forEach(b => b.addEventListener('click', () => abrirGaleria(+b.dataset.i, b)));
+  pista.addEventListener('scroll', contar, { passive: true });
+  galeria.querySelector('.cerrar').onclick = () => galeria.close();
+  galeria.querySelector('.ant').onclick = () => ir(actual() - 1);
+  galeria.querySelector('.sig').onclick = () => ir(actual() + 1);
+  galeria.addEventListener('keydown', e => { if (e.key === 'ArrowLeft') ir(actual() - 1); if (e.key === 'ArrowRight') ir(actual() + 1); });
+  galeria.addEventListener('close', () => origen && origen.focus());
+
+  // Menú superior: marca la sección que estás viendo
+  const enlaces = [...document.querySelectorAll('.nav a')];
+  const secciones = enlaces.map(a => document.querySelector(a.getAttribute('href')));
+  function marcar() {
+    let i = -1;
+    secciones.forEach((s, n) => { if (s && s.getBoundingClientRect().top < innerHeight * 0.35) i = n; });
+    enlaces.forEach((a, n) => a.classList.toggle('activo', n === i));
+  }
+  addEventListener('scroll', marcar, { passive: true }); marcar();
 </script>
 </body>
 </html>
